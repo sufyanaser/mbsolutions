@@ -48,7 +48,7 @@ export default async function proxy(request: NextRequest, event: NextFetchEvent)
     // oxlint-disable-next-line typescript/return-await
     return clerkMiddleware(async (auth, req) => {
       if (isProtectedRoute(req)) {
-        const locale = req.nextUrl.pathname.match(/(\/.*)\/dashboard/u)?.at(1) ?? '';
+        const locale = req.nextUrl.pathname.match(/(?<locale>\/.*)\/dashboard/u)?.groups?.locale ?? '';
 
         const signInUrl = new URL(`${locale}/sign-in`, req.url);
 
