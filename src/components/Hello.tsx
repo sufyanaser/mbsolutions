@@ -2,27 +2,23 @@ import { currentUser } from '@clerk/nextjs/server';
 import { getTranslations } from 'next-intl/server';
 import { Sponsors } from './Sponsors';
 
-const ProLink = () => {
-  return (
-    <a
-      className="text-blue-700 hover:border-b-2 hover:border-blue-700"
-      href="https://nextjs-boilerplate.com/pro-saas-starter-kit"
-    >
-      Next.js Boilerplate Pro
-    </a>
-  );
-};
+const ProLink = () => (
+  <a
+    className="text-blue-700 hover:border-b-2 hover:border-blue-700"
+    href="https://nextjs-boilerplate.com/pro-saas-starter-kit"
+  >
+    Next.js Boilerplate Pro
+  </a>
+);
 
-const MaxLink = () => {
-  return (
-    <a
-      className="text-blue-700 hover:border-b-2 hover:border-blue-700"
-      href="https://nextjs-boilerplate.com/nextjs-multi-tenant-saas-boilerplate"
-    >
-      Next.js Boilerplate Max
-    </a>
-  );
-};
+const MaxLink = () => (
+  <a
+    className="text-blue-700 hover:border-b-2 hover:border-blue-700"
+    href="https://nextjs-boilerplate.com/nextjs-multi-tenant-saas-boilerplate"
+  >
+    Next.js Boilerplate Max
+  </a>
+);
 
 export const Hello = async () => {
   const t = await getTranslations('Dashboard');
