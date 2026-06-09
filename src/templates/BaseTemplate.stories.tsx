@@ -3,19 +3,19 @@ import { NextIntlClientProvider } from 'next-intl';
 import messages from '@/locales/en.json';
 import { BaseTemplate } from './BaseTemplate';
 
+const IntlDecorator = (Story: React.ComponentType) => (
+  <NextIntlClientProvider locale="en" messages={messages}>
+    <Story />
+  </NextIntlClientProvider>
+);
+
 const meta = {
   title: 'Example/BaseTemplate',
   component: BaseTemplate,
   parameters: {
     layout: 'fullscreen',
   },
-  decorators: [
-    (Story) => (
-      <NextIntlClientProvider locale="en" messages={messages}>
-        <Story />
-      </NextIntlClientProvider>
-    ),
-  ],
+  decorators: [IntlDecorator],
 } satisfies Meta<typeof BaseTemplate>;
 
 export default meta;
@@ -26,16 +26,10 @@ export const BaseWithReactComponent: Story = {
     children: <div>Children node</div>,
     leftNav: (
       <>
-        <li>Link 1</li>
-        <li>Link 2</li>
+        <li>link 1</li>
+        <li>link 2</li>
+        <li>link 3</li>
       </>
     ),
-  },
-};
-
-export const BaseWithString: Story = {
-  args: {
-    ...BaseWithReactComponent.args,
-    children: 'String',
   },
 };
